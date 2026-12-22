@@ -60,7 +60,7 @@
 <body>
 <header>
   <h1>🗝 THE LOCKED STUDY</h1>
-  <div id="hud"><span>⏱ <span id="timer">5:00</span></span><span>🔍 Clues: <span id="clues">0</span>/4</span></div>
+  <div id="hud"><span>⏱ <span id="timer">5:00</span></span><span>🔍 Clues: <span id="clues">0</span>/4</span><span>👣 Moves: <span id="moves">0</span></span></div>
 </header>
 
 <div id="room">
@@ -118,7 +118,9 @@
 <script>
 const $ = id => document.getElementById(id);
 const state = { brass:false, note:false, gold:false, drawerOpen:false, safeOpen:false,
-                lampOn:false, clues:0, time:300, started:false, over:false, code:'' };
+                lampOn:false, clues:0, moves:0, time:300, started:false, over:false, code:'' };
+document.querySelectorAll('.obj').forEach(el =>
+  el.addEventListener('click', () => { if (state.started && !state.over) $('moves').textContent = ++state.moves; }));
 const CODE = '1847'; // year painted under the moon in the painting's corner
 
 function say(t){ $('msg').textContent = t; }
@@ -138,7 +140,8 @@ function finish(won){
   $('endtitle').textContent = won ? '🎉 YOU ESCAPED!' : '🔒 TIME UP';
   $('endtext').textContent = won
     ? 'The golden key turns, the bolt slides back, and cool night air rushes in. You escaped with ' +
-      fmt(state.time) + ' to spare and found ' + state.clues + ' of 4 clues.'
+      fmt(state.time) + ' to spare, found ' + state.clues + ' of 4 clues in ' + state.moves +
+      ' moves. Score: ' + Math.max(0, state.time * 10 + state.clues * 100 - state.moves * 5) + '.'
     : 'Footsteps in the hall… the caretaker finds you still locked in. The study keeps its secrets — this time.';
   $('end').classList.remove('hidden');
 }
